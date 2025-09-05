@@ -1,0 +1,13 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# Firmware files
+/*.bin
+/c3750/*.bin
+/n5000/*.bin
+
+# Mac Files
+/.DS_Store
+*.DS_Store

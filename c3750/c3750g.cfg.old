@@ -1,0 +1,554 @@
+
+!
+! No configuration change since last restart
+!
+version 15.0
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime localtime
+service password-encryption
+service unsupported-transceiver
+!
+hostname 3750g
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no logging console
+no logging monitor
+enable secret 5 $1$IZIF$KvCCVD7B0XTsWBHC7JMBm0
+enable password 7 04775B014E35494D01
+!
+username admin privilege 15 password 7 091E1F08031112115E
+aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+aaa session-id common
+clock timezone CST -6 0
+clock summer-time CDT recurring
+switch 1 provision ws-c3750g-24ps
+system mtu routing 1500
+vtp domain cisco
+vtp mode transparent
+ip routing
+ip cef load-sharing algorithm universal 00000001
+no ip domain-lookup
+ip domain-name ghosthacker.com
+ip name-server 192.168.1.19
+!
+no ip dhcp use vrf connected
+!
+!
+ip multicast-routing distributed
+!
+mls qos map policed-dscp  0 10 18 24 25 34 46 to 8
+mls qos map cos-dscp 0 8 16 24 32 46 48 56
+mls qos srr-queue input bandwidth 70 30
+mls qos srr-queue input threshold 1 80 90
+mls qos srr-queue input priority-queue 2 bandwidth 30
+mls qos srr-queue input cos-map queue 1 threshold 2 3
+mls qos srr-queue input cos-map queue 1 threshold 3 6 7
+mls qos srr-queue input cos-map queue 2 threshold 1 4
+mls qos srr-queue input dscp-map queue 1 threshold 2 24
+mls qos srr-queue input dscp-map queue 1 threshold 3 48 49 50 51 52 53 54 55
+mls qos srr-queue input dscp-map queue 1 threshold 3 56 57 58 59 60 61 62 63
+mls qos srr-queue input dscp-map queue 2 threshold 3 32 33 40 41 42 43 44 45
+mls qos srr-queue input dscp-map queue 2 threshold 3 46 47
+mls qos srr-queue output cos-map queue 1 threshold 3 4 5
+mls qos srr-queue output cos-map queue 2 threshold 1 2
+mls qos srr-queue output cos-map queue 2 threshold 2 3
+mls qos srr-queue output cos-map queue 2 threshold 3 6 7
+mls qos srr-queue output cos-map queue 3 threshold 3 0
+mls qos srr-queue output cos-map queue 4 threshold 3 1
+mls qos srr-queue output dscp-map queue 1 threshold 3 32 33 40 41 42 43 44 45
+mls qos srr-queue output dscp-map queue 1 threshold 3 46 47
+mls qos srr-queue output dscp-map queue 2 threshold 1 16 17 18 19 20 21 22 23
+mls qos srr-queue output dscp-map queue 2 threshold 1 25 26 27 28 29 30 31 34
+mls qos srr-queue output dscp-map queue 2 threshold 1 35 36 37 38 39
+mls qos srr-queue output dscp-map queue 2 threshold 2 24
+mls qos srr-queue output dscp-map queue 2 threshold 3 48 49 50 51 52 53 54 55
+mls qos srr-queue output dscp-map queue 2 threshold 3 56 57 58 59 60 61 62 63
+mls qos srr-queue output dscp-map queue 3 threshold 3 0 1 2 3 4 5 6 7
+mls qos srr-queue output dscp-map queue 4 threshold 1 8 9 11 13 15
+mls qos srr-queue output dscp-map queue 4 threshold 2 10 12 14
+mls qos queue-set output 1 threshold 1 100 100 50 200
+mls qos queue-set output 1 threshold 2 125 125 100 400
+mls qos queue-set output 1 threshold 3 100 100 100 400
+mls qos queue-set output 1 threshold 4 60 150 50 200
+mls qos queue-set output 1 buffers 15 25 40 20
+mls qos
+!
+crypto pki trustpoint TP-self-signed-2550330368
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2550330368
+ revocation-check none
+ rsakeypair TP-self-signed-2550330368
+!
+!
+crypto pki certificate chain TP-self-signed-2550330368
+ certificate self-signed 01
+  3082022B 30820194 A0030201 02020101 300D0609 2A864886 F70D0101 05050030 
+  31312F30 2D060355 04031326 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32353530 33333033 3638301E 170D3933 30333031 30303032 
+  34345A17 0D323030 31303130 30303030 305A3031 312F302D 06035504 03132649 
+  4F532D53 656C662D 5369676E 65642D43 65727469 66696361 74652D32 35353033 
+  33303336 3830819F 300D0609 2A864886 F70D0101 01050003 818D0030 81890281 
+  8100CE94 F0123ADA 730372E0 85BCA07A DF524F71 F3271D7F CB4E8EA8 9536B00F 
+  51F85CC5 3DA5F180 D6349D4C E9F5C5FF 116C1FB7 8AE492D3 80E8CCC7 CC79B190 
+  690DF964 E0BC9E6E 058D0889 5C3D353A 2D1A1AAF 89107094 46C31730 8DEB6074 
+  C013156B C6647631 3942C176 A08C2885 0EF43EEA 875E7EE9 B755AF0A 0B537788 
+  72250203 010001A3 53305130 0F060355 1D130101 FF040530 030101FF 301F0603 
+  551D2304 18301680 14B73689 DAEA886D DF7BDBE9 EA7661E5 B661B9B9 04301D06 
+  03551D0E 04160414 B73689DA EA886DDF 7BDBE9EA 7661E5B6 61B9B904 300D0609 
+  2A864886 F70D0101 05050003 81810099 B90DAA19 163D7B3E 42B84039 BF72830C 
+  EBFA5BB5 FFE873B3 CE288075 E46C336A 59104C97 D156FF65 49B2EFAB ACC10240 
+  EE2A298E A2A53658 7C44ABF8 157DBCAD A99F74F8 883914C8 6BCEFAE9 99B02F45 
+  8F5BFA63 E8080D18 672576F3 79D169A2 66D8E52D E506D330 D0715E30 30F623BF 
+  640C9AD4 52786964 65AA33DD 8B88F1
+  	quit
+!
+!
+!
+!
+!
+no errdisable detect cause gbic-invalid
+errdisable recovery cause udld
+errdisable recovery cause bpduguard
+errdisable recovery cause security-violation
+errdisable recovery cause channel-misconfig (STP)
+errdisable recovery cause pagp-flap
+errdisable recovery cause dtp-flap
+errdisable recovery cause link-flap
+errdisable recovery cause sfp-config-mismatch
+errdisable recovery cause gbic-invalid
+errdisable recovery cause l2ptguard
+errdisable recovery cause psecure-violation
+errdisable recovery cause port-mode-failure
+errdisable recovery cause dhcp-rate-limit
+errdisable recovery cause pppoe-ia-rate-limit
+errdisable recovery cause mac-limit
+errdisable recovery cause vmps
+errdisable recovery cause storm-control
+errdisable recovery cause inline-power
+errdisable recovery cause arp-inspection
+errdisable recovery cause loopback
+errdisable recovery cause small-frame
+errdisable recovery cause psp
+errdisable recovery interval 30
+port-channel load-balance src-dst-ip
+!
+spanning-tree mode pvst
+spanning-tree portfast bpduguard default
+spanning-tree portfast bpdufilter default
+spanning-tree extend system-id
+spanning-tree vlan 1,10,20,30,100-103,500-503 priority 16384
+!
+vlan internal allocation policy ascending
+!
+vlan 10
+ name Wired
+!
+vlan 20
+ name Wireless
+!
+vlan 30
+ name VoIP
+!
+vlan 50
+ name IoT
+!
+vlan 500
+ name iSCSI-1
+!
+vlan 501
+ name iSCSI-2
+!
+vlan 502
+ name iSCSI-3
+!
+vlan 503
+ name iSCSI-4
+lldp run
+!
+ip ssh time-out 50
+ip ssh authentication-retries 4
+ip ssh rsa keypair-name SSH-KEY
+ip ssh version 2
+ip ssh dh min size 4096
+!
+class-map match-all AUTOQOS_VOIP_DATA_CLASS
+  match ip dscp ef 
+class-map match-all AUTOQOS_DEFAULT_CLASS
+  match access-group name AUTOQOS-ACL-DEFAULT
+class-map match-all AUTOQOS_VOIP_SIGNAL_CLASS
+  match ip dscp cs3 
+!
+policy-map AUTOQOS-SRND4-CISCOPHONE-POLICY
+ class AUTOQOS_VOIP_DATA_CLASS
+   set dscp ef
+  police 128000 8000 exceed-action policed-dscp-transmit
+ class AUTOQOS_VOIP_SIGNAL_CLASS
+   set dscp cs3
+  police 32000 8000 exceed-action policed-dscp-transmit
+ class AUTOQOS_DEFAULT_CLASS
+   set dscp default
+  police 10000000 8000 exceed-action policed-dscp-transmit
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Port-channel48
+ description Port Channel to 3750g
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1,10,20,30,50,100-103,500-503
+ switchport mode trunk
+ load-interval 30
+!
+interface GigabitEthernet1/0/1
+ description haproxy
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/2
+ description k8s-worker-03
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/3
+ description k8s-master-01
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/4
+ description k8s-worker-04
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/5
+ description k8s-master-02
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/6
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/7
+ description k8s-master-03
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/8
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/9
+ description k8s-worker-01
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/10
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/11
+ description k8s-worker-02
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/12
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/13
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/14
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/15
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/16
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/17
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/18
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/19
+ description open
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 30
+ switchport trunk allowed vlan 1,10,30
+ switchport mode trunk
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/20
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/21
+ description open
+ switchport access vlan 30
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 10
+ switchport trunk allowed vlan 1,10,30
+ switchport mode trunk
+ switchport voice vlan 30
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/22
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/23
+ description open
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/24
+ description open
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1,10,20
+ switchport mode access
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ flowcontrol receive desired
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/25
+ description 3750g
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1,10,20,30,50,100-103,500-503
+ switchport mode trunk
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ channel-group 48 mode on
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/26
+ description 3750g
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1,10,20,30,50,100-103,500-503
+ switchport mode trunk
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+ channel-group 48 mode on
+ spanning-tree portfast trunk
+!
+interface GigabitEthernet1/0/27
+!
+interface GigabitEthernet1/0/28
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1,10,20,30,100-103
+ switchport mode trunk
+ load-interval 30
+ srr-queue bandwidth share 1 70 25 5
+ srr-queue bandwidth shape 3 0 0 0
+ priority-queue out 
+!
+interface Vlan1
+ ip address 192.168.1.229 255.255.255.0
+!
+interface Vlan10
+ ip address 192.168.10.252 255.255.255.0
+!
+interface Vlan20
+ ip address 192.168.20.252 255.255.255.0
+ ip helper-address 192.168.1.19
+!
+interface Vlan30
+ ip address 192.168.30.252 255.255.255.0
+ ip helper-address 192.168.1.19
+!
+no ip forward-protocol udp tftp
+no ip forward-protocol udp nameserver
+no ip forward-protocol udp domain
+no ip forward-protocol udp time
+no ip forward-protocol udp netbios-ns
+no ip forward-protocol udp netbios-dgm
+no ip forward-protocol udp tacacs
+ip http server
+ip http secure-server
+!
+!
+ip route 0.0.0.0 0.0.0.0 192.168.1.254
+!
+ip access-list extended AUTOQOS-ACL-DEFAULT
+ permit ip any any
+!
+logging history debugging
+logging trap errors
+logging host 192.168.10.200
+logging host 192.168.1.21
+!
+snmp-server community public RO
+snmp-server community private RW
+snmp-server location Prior Lake, Mn
+snmp-server contact Chad Bittner <cbittner@ghosthacker.com>
+!
+!
+!
+vstack
+alias interface ns no shutdown
+alias exec c config t
+alias exec s sh run
+alias exec sir sh ip ro
+alias exec i sh ip int brie
+alias exec pvc show fram pvc
+alias exec dwn sh fram map | inc down
+alias exec si show run | include
+alias exec sb show run | begin
+!
+line con 0
+ exec-timeout 5 0
+ speed 115200
+line vty 0 4
+ exec-timeout 5 0
+ password 7 091E1F08031112115E
+ logging synchronous
+ transport input ssh
+line vty 5 15
+ exec-timeout 5 0
+ password 7 1062591E4403170804
+!
+ntp server 192.168.1.30
+ntp server 138.236.128.36
+end
